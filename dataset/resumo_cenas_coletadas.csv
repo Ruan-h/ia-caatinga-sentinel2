@@ -1,0 +1,6 @@
+municipio,code,mesorregiao,ano,data_seca,data_chuvosa,baseline_seca,qtd_candidatos,bsi_min,bsi_max
+Quixada,QUI,Sertao Central,2025,2025-10-16,2025-05-29,05.11,300,0.178,0.3388
+Taua,TAU,Sertao dos Inhamuns,2025,2025-10-06,2025-05-27,05.11,300,0.1973,0.3384
+Iraucuba,IRA,Noroeste Cearense,2025,2025-11-15,2025-04-17,05.11,300,0.1735,0.3196
+Jaguaribe,JAG,Medio Jaguaribe,2025,2025-10-26,2025-04-27,05.11,300,0.1625,0.3221
+Campos_Sales,CAM,Cariri Oeste,2025,2025-10-04,2025-03-13,05.11,300,0.1736,0.2894
