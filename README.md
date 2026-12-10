@@ -8,6 +8,14 @@ Durante o período de estiagem no semiárido nordestino, a vegetação nativa da
 
 Este projeto constrói uma base de dados própria a partir de imagens multiespectrais **Sentinel-2 Level-2A (10 m/pixel)** de cinco municípios cearenses em 2025 para treinar e avaliar Redes Neurais Convolucionais (CNNs) na classificação binária entre `caatinga_seca` e `area_desmatada`.
 
+### Originalidade do Dataset
+
+Antes da definição do tema, foi realizada uma verificação nos principais repositórios públicos (**Kaggle, Hugging Face, UCI, Zenodo, Roboflow e GitHub**). Não foi encontrada base pronta equivalente de recortes Sentinel-2 voltada especificamente para diferenciar Caatinga seca preservada de áreas desmatadas/solo exposto:
+- Produtos públicos do bioma como **MapBiomas** e **PRODES Caatinga** disponibilizam mapas cartográficos anuais e vetores de alerta, não datasets de patches rotulados para classificação binária por CNN;
+- Benchmarks orbitais conhecidos (**EuroSAT**, **BigEarthNet**, bases da Amazônia/Cerrado) pertencem a outros biomas e regimes climáticos, sem a fenologia caducifólia típica da Caatinga na seca.
+
+As imagens brutas do Sentinel-2 atuam apenas como o sensor aberto; toda a seleção espaço-temporal, filtragem física, amostragem, rotulagem e divisão espacial foram construídas pela equipe.
+
 ![Exemplos das classes em RGB seco, Falsa-Cor SWIR e RGB chuvoso](dataset/figuras/02_exemplos_classes_rgb_swir_chuva.png)
 
 ---

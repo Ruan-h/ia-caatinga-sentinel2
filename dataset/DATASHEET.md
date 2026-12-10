@@ -6,7 +6,7 @@ Conjunto de dados próprio construído para o Trabalho Final da disciplina de In
 - **`caatinga_seca` (label `0`):** vegetação nativa preservada da Caatinga (caducifólia/lenhosa) na estação seca.
 - **`area_desmatada` (label `1`):** áreas com supressão visível da cobertura vegetal e solo exposto de origem antrópica.
 
-Cada amostra corresponde a uma janela espacial de **32×32 pixels** na resolução de **10 m/pixel** (`320 m × 320 m`, equivalente a `10,24 hectares`).
+Cada amostra corresponde a uma janela espacial de **32×32 pixels** na resolução de **10 m/pixel** (`320 m × 320 m`, equivalente a `10,24 hectares`). Verificou-se previamente em repositórios públicos (**Kaggle, Hugging Face, UCI, Zenodo, Roboflow e GitHub**) a inexistência de dataset pronto equivalente de patches Sentinel-2 para essa tarefa na Caatinga — produtos como MapBiomas e PRODES Caatinga são mapeamentos cartográficos/vetoriais anuais e benchmarks como EuroSAT/BigEarthNet cobrem outros biomas.
 
 ---
 
@@ -38,7 +38,13 @@ As imagens brutas provêm do produto de reflectância de superfície **Sentinel-
 3. **Estratégia de amostragem em duas etapas e triagem visual:**
    - **Etapa 1:** seleção de `200` candidatos por município (`1.000` no total) estratificados por tercis do índice `BSI` (*Bare Soil Index*).
    - **Etapa 2:** para corrigir o predomínio natural de vegetação nativa nos municípios mais preservados, extração complementar de `100` candidatos novos por município (`500` no total, excluindo coordenadas já amostradas) priorizando maior reflectância em `B04`/`B11`, menor `NDVI`/`NDTI` e filtro `B02 <= 0.14` para reduzir alvos urbanos de alta reflectância no azul.
-   - **Rotulagem e limpeza:** os `1.500` candidatos foram inspecionados em pranchas contendo três painéis simultâneos (`Seca RGB B04-B03-B02`, `Seca Falsa-Cor SWIR B11-B08-B04` e `Chuvosa RGB`). Foram descartados `326` recortes contendo áreas urbanas/edificações, açudes, afloramentos rochosos (lajedos), nuvens residuais ou fronteiras divididas meio a meio entre classes.
+   - **Rotulagem e validação:** os `1.500` candidatos foram organizados em pranchas contendo três painéis simultâneos (`Seca RGB B04-B03-B02`, `Seca Falsa-Cor SWIR B11-B08-B04` e `Chuvosa RGB`). O processo combinou **pré-avaliação assistida** sobre as pranchas com **validação visual humana conduzida pela equipe**, seguindo critérios espectrais e fenológicos definidos previamente. Foram descartados `326` recortes contendo áreas urbanas/edificações, açudes, afloramentos rochosos (lajedos), nuvens residuais ou fronteiras divididas meio a meio entre classes.
+
+4. **Desafios encontrados na coleta e soluções adotadas:**
+   - **Desbalanceamento inicial:** a primeira rodada de `1.000` candidatos (estratificada apenas por tercis de `BSI`) resultou em maioria de `caatinga_seca` (`640`) frente a `area_desmatada` (`173`), refletindo o predomínio de vegetação nativa nos municípios amostrados. A adição da etapa complementar de `500` candidatos direcionados elevou `area_desmatada` para `532`, equilibrando o conjunto (`54,7%` vs. `45,3%`).
+   - **Ruído e classes fora do escopo:** áreas urbanas, estradas largas, corpos d'água, lajedos e recortes de borda `50/50` foram removidos na triagem (`326` descartes) para reduzir ruído de rótulo.
+   - **Borda de órbita com `nodata` (Irauçuba):** cenas parciais de borda de órbita apresentavam cobertura de nuvem próxima de zero, mas grande fração sem dados. O filtro `s2:nodata_pixel_percentage < 40` na busca STAC combinado à checagem efetiva da banda `SCL` na ROI resolveu a seleção de cenas inteiras.
+   - **Calibração radiométrica (Baseline `05.11`):** cenas Sentinel-2 L2A pós-2022 incluem offset `+1000` nos valores brutos (DN); aplicar a subtração do `BOA_ADD_OFFSET` evitou distorção nas reflectâncias e nos índices `NDVI`, `BSI` e `NDTI`.
 
 ---
 
