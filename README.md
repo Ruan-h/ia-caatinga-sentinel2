@@ -40,12 +40,33 @@ Detalhes completos de coleta, filtros físicos (`SCL`, `NDVI`, correção de bas
 
 ---
 
+## Modelo de Classificação
+
+Uma CNN pequena (3 blocos convolucionais, cerca de 95 mil parâmetros) recebe o recorte 32×32 com as 6 bandas da estação seca e classifica entre `caatinga_seca` e `area_desmatada`. O treino leva poucos segundos na GPU.
+
+| Modelo | Validação (Jaguaribe) | Teste (Campos Sales) |
+|---|---:|---:|
+| Limiar de NDVI | 89,7% | 87,7% |
+| Regressão logística (médias das 6 bandas) | 96,0% | 100% |
+| **CNN (6 bandas, 32×32)** | **99,2%** | **99,2%** |
+
+Como rodar, como o modelo funciona e como interpretar os resultados (inclusive por que um baseline espectral simples também vai bem) estão em [`modelo/README.md`](modelo/README.md).
+
+![Matriz de confusão no teste](modelo/figuras/04_matriz_confusao_teste.png)
+
+---
+
 ## Estrutura do Repositório
 
 ```text
 .
 ├── coleta/
 │   └── 01_Coleta_Sentinel2_e_PDFs_Rotulagem.ipynb   # Extração via Planetary Computer STAC e geração das pranchas
+├── modelo/
+│   ├── 02_Classificacao_CNN.ipynb                   # Treino e avaliação da CNN + comparação com baselines
+│   ├── README.md                                    # Como rodar e como o modelo funciona
+│   ├── requirements.txt                             # Dependências para rodar localmente
+│   └── figuras/                                     # Curvas de treino, matriz de confusão e exemplos
 └── dataset/
     ├── DATASHEET.md                                 # Documentação técnica completa da base de dados
     ├── metadata_dataset.csv                         # Coordenadas, datas, índices espectrais, classe e split
