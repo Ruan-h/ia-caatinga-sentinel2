@@ -119,7 +119,11 @@ X_test,  y_test  = X_dry[splits == "test"],  y[splits == "test"]
 
 - **Curso / Instituição:** Graduação em Computação — Universidade Federal do Ceará (UFC)
 - **Disciplina:** Inteligência Artificial (2026.2)
-- **Integrantes:** *(a preencher pela equipe)*
+- **Integrantes:**
+- FRANCISCO DAVID VAZ DE SOUSA
+- GABRIEL HENRIQUE MONTEIRO DE MORAIS
+- LUCAS SANTOS MAIA
+- RUAN DAVID FREITAS DE OLIVEIRA 
 - **Vídeo de apresentação:** *(link a adicionar)*
 
 *Dados brutos: contém dados Copernicus Sentinel modificados (2025), acessados via Microsoft Planetary Computer.*
